@@ -40,7 +40,7 @@ address: container names don't resolve on Unraid's default bridge network.
 1. Set the new version in `<Repository>` in `templates/thingport.xml` and in the table above. For a new major version,
    change the `<Branch>` tag and its description too.
 2. Check that the XML is well-formed: `xmllint --noout ca_profile.xml templates/thingport.xml`.
-3. Merge to `main`, which is the branch CA reads.
+3. Merge to `main`, the branch in the template's address above.
 
 ### Test on an Unraid server
 
