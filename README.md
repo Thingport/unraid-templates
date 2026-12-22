@@ -3,10 +3,7 @@
 The Unraid Community Applications (CA) template for [Thingport](https://github.com/Thingport/Thingport), a self-hosted
 library for 3D print models. It installs one container, which runs its own database.
 
-These files are written and tested in
-[`docs/install/unraid/community-apps`](https://github.com/Thingport/Thingport/tree/main/docs/install/unraid/community-apps)
-of the Thingport repository, and copied unchanged to
-[`Thingport/unraid-templates`](https://github.com/Thingport/unraid-templates), which CA reads. Change them there first.
+CA reads the template from this repository, so changes to it are made here.
 
 The template's address, which must stay the same:
 `https://raw.githubusercontent.com/Thingport/unraid-templates/main/templates/thingport.xml`
@@ -25,8 +22,10 @@ Thingport 2 will need a change of tag with either choice.
 ## Already running Thingport with Compose?
 
 Stay on your Compose stack. This template starts with a new, empty database, so it wouldn't show your existing library,
-even though it uses the same `storage` folder. The
+even though its default `storage` folder is the same one. The
 [Unraid Compose guide](https://github.com/Thingport/Thingport/blob/main/docs/install/unraid/README.md) still applies.
+
+If you want to try this app anyway, change its **Storage** path to a new folder first, so the two libraries stay apart.
 
 ## FlareSolverr
 
@@ -38,10 +37,10 @@ address: container names don't resolve on Unraid's default bridge network.
 
 ### After a Thingport release
 
-1. In the Thingport repository, set the new version in `<Repository>` in `templates/thingport.xml` and in the table
-   above. For a new major version, change the `<Branch>` tag and its description too.
-2. Run `node --test .github/scripts/unraid-template.test.mjs`.
-3. Once merged, copy the folder's contents to `Thingport/unraid-templates`.
+1. Set the new version in `<Repository>` in `templates/thingport.xml` and in the table above. For a new major version,
+   change the `<Branch>` tag and its description too.
+2. Check that the XML is well-formed: `xmllint --noout ca_profile.xml templates/thingport.xml`.
+3. Merge to `main`, which is the branch CA reads.
 
 ### Test on an Unraid server
 
