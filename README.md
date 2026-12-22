@@ -10,22 +10,19 @@ The template's address, which must stay the same:
 
 ## Versions
 
-CA offers two choices when you install:
+The template uses the tag `1`, the newest 1.x version of Thingport. Unraid offers each update, and you choose when to
+install it. To stay on one version, set an exact tag in the container's settings, such as
+`ghcr.io/thingport/thingport:1.10.1`.
 
-| Tag                | Updates                                                                  |
-| ------------------ | ------------------------------------------------------------------------ |
-| `1.10.1` (default) | None by itself: you change the tag in the container's settings to update |
-| `1`                | Unraid offers each new 1.x version                                       |
-
-Thingport 2 will need a change of tag with either choice.
+Thingport 2 will need a change of tag.
 
 ## Already running Thingport with Compose?
 
-Stay on your Compose stack. This template starts with a new, empty database, so it wouldn't show your existing library,
-even though its default `storage` folder is the same one. The
-[Unraid Compose guide](https://github.com/Thingport/Thingport/blob/main/docs/install/unraid/README.md) still applies.
+Stay on your Compose stack. This template starts with a new, empty database, so it wouldn't show your existing library.
+The [Unraid Compose guide](https://github.com/Thingport/Thingport/blob/main/docs/install/unraid/README.md) still applies.
 
-If you want to try this app anyway, change its **Storage** path to a new folder first, so the two libraries stay apart.
+Trying this app leaves that library alone: it keeps its own files in `/mnt/user/appdata/thingport-app`. Both use port
+8580, so stop the stack first or give this app another port.
 
 ## FlareSolverr
 
@@ -37,24 +34,21 @@ address: container names don't resolve on Unraid's default bridge network.
 
 ### After a Thingport release
 
-1. Set the new version in `<Repository>` in `templates/thingport.xml` and in the table above. For a new major version,
-   change the `<Branch>` tag and its description too.
-2. Open a pull request. Its checks install the template with Unraid's own code, then test registering, signing in
-   after a restart, and changing the tag.
-3. Merge to `main`, the branch in the template's address above.
+Nothing to do for a 1.x release: the tag `1` moves to it by itself, and this repository's checks try it every week.
+
+For a new major version, change the tag in `<Repository>` in `templates/thingport.xml` and under Versions above, then
+open a pull request. Its checks install the template with Unraid's own code, then test registering, signing in after a
+restart, and updating from an older version.
 
 ### Test on an Unraid server
 
 The checks can't cover Unraid's own pages or its `/mnt/user` storage, so test those on a server before a big change.
-Use a server without a Thingport install, or change both appdata paths first.
+Use a server without this app. If Thingport runs there as a Compose stack, choose another port in step 2.
 
 1. Copy `templates/thingport.xml` to `/boot/config/plugins/dockerMan/templates-user/my-Thingport.xml`.
 2. **Docker → Add Container**, choose **Thingport** under Template, and apply.
 3. Check the icon and the WebUI button, and register an account.
 4. Restart the container and sign in again.
-5. Change the tag to `1`, apply, and check that the account is still there.
-
-The choice between the two tags only appears when installing through CA.
 
 ## Licence
 
