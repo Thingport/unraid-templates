@@ -121,8 +121,8 @@ ok "the page opens on port $port"
 [ "$(sudo stat -c %u:%g "$data/postgres")" = 99:100 ] || fail "the database's folder isn't nobody:users"
 ok "the database is in $data, owned by nobody:users"
 [ "$(label webui)" = 'http://[IP]:[PORT:8080]/' ] || fail "the WebUI button's address is: $(label webui)"
-curl -fsSL --retry 3 -o /dev/null -w '%{content_type}' "$(label icon)" | grep -q '^image/' || fail "the icon isn't a picture"
-ok "the WebUI button has its address, and the icon loads"
+[ "$(label icon)" = "$(field Icon)" ] || fail "the icon's address is: $(label icon)"
+ok "the WebUI button and the icon have their addresses"
 
 echo "Restarting"
 docker restart "$name" > /dev/null

@@ -17,7 +17,7 @@ FlareSolverr is optional: it gets imports past Cloudflare checks on some model s
 Already running Thingport as a Compose stack? Stay on it. This app starts with a new, empty database and would not show your existing library.</Overview>
   <Category>Productivity: Tools:Utilities</Category>
   <WebUI>http://[IP]:[PORT:8080]/</WebUI>
-  <Icon>https://raw.githubusercontent.com/Thingport/Thingport/main/docs/install/unraid/icon.png</Icon>
+  <Icon>https://raw.githubusercontent.com/Thingport/unraid-templates/main/icon.png</Icon>
   <ExtraParams>--restart=unless-stopped --stop-timeout=30</ExtraParams>
   <Config Name="Web port" Target="8080" Default="8580" Mode="tcp" Description="The port you open Thingport on." Type="Port" Display="always" Required="true" Mask="false">8580</Config>
   <Config Name="Data" Target="/app/data" Default="/mnt/user/appdata/thingport-app/data" Mode="rw" Description="Thingport's database and sign-in secret. Back this up together with Storage." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/thingport-app/data</Config>
