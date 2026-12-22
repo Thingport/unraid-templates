@@ -5,8 +5,10 @@ library for 3D print models. It installs one container, which runs its own datab
 
 CA reads the template from this repository, so changes to it are made here.
 
-The template's address, which must stay the same:
-`https://raw.githubusercontent.com/Thingport/unraid-templates/main/templates/thingport.xml`
+These addresses must stay the same, as CA and installed apps use them:
+
+- `https://raw.githubusercontent.com/Thingport/unraid-templates/main/templates/thingport.xml`
+- `https://raw.githubusercontent.com/Thingport/unraid-templates/main/icon.png`
 
 ## Versions
 

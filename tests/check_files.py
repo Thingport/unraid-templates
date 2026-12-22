@@ -30,6 +30,14 @@ if major:
 
 for name in ("Name", "Overview", "Support", "Project", "Category", "Icon", "WebUI"):
     check(template.findtext(name, "").strip(), f"<{name}> is missing or empty")
+# The icon is this repository's own. Its address only works once merged, so the file is checked instead.
+RAW = "https://raw.githubusercontent.com/Thingport/unraid-templates/main/"
+for file in (template, profile):
+    icon = file.findtext("Icon", "").strip()
+    path = ROOT / icon.removeprefix(RAW)
+    check(icon.startswith(RAW) and path.is_file(), f"<Icon> isn't a file in this repository: {icon}")
+    if path.is_file():
+        check(path.read_bytes().startswith(b"\x89PNG\r\n\x1a\n"), f"{path.name} isn't a PNG picture")
 check(profile.findtext("Profile", "").strip(), "<Profile> is missing or empty in ca_profile.xml")
 
 settings = template.findall("Config")
