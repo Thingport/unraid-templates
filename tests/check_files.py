@@ -1,4 +1,4 @@
-"""Checks what installing the template can't show: its fields, and that the README names the same version."""
+"""Checks what installing the template can't show: its fields, and that the README names the same tag."""
 
 import re
 import sys
@@ -22,12 +22,11 @@ template = ET.parse(ROOT / "templates/thingport.xml").getroot()
 profile = ET.parse(ROOT / "ca_profile.xml").getroot()
 
 image = template.findtext("Repository", "")
-version = re.fullmatch(r"ghcr\.io/thingport/thingport:((\d+)\.\d+\.\d+)", image)
-check(version, f"<Repository> isn't pinned to an exact version: {image}")
-if version:
-    check(f"`{version[1]}` (default)" in (ROOT / "README.md").read_text(), f"the README doesn't name {version[1]}")
-    tags = [branch.findtext("Tag") for branch in template.findall("Branch")]
-    check(tags == [version[2]], f"the other tag should be {version[2]}, not {tags}")
+# A major version's tag: an exact one would need raising with every release, and "latest" would move people to 2.0.
+major = re.fullmatch(r"ghcr\.io/thingport/thingport:(\d+)", image)
+check(major, f"<Repository> isn't on a major version's tag: {image}")
+if major:
+    check(f"the tag `{major[1]}`, the newest" in (ROOT / "README.md").read_text(), f"the README doesn't name tag {major[1]}")
 
 for name in ("Name", "Overview", "Support", "Project", "Category", "Icon", "WebUI"):
     check(template.findtext(name, "").strip(), f"<{name}> is missing or empty")
@@ -38,6 +37,9 @@ check(settings, "the template has no settings")
 for setting in settings:
     wrong = ATTRIBUTES ^ set(setting.attrib)
     check(not wrong, f"{setting.get('Name')}: missing or unknown attributes {sorted(wrong)}")
+    # The Compose guide's folders. Shared, the app's automatic backups would push out the Compose library's.
+    shared = f"{setting.text or setting.get('Default')}/".startswith("/mnt/user/appdata/thingport/")
+    check(not shared, f"{setting.get('Name')}: uses the Compose stack's folder")
     if setting.get("Mask") == "true":
         check(not (setting.text or setting.get("Default")), f"{setting.get('Name')}: a secret has a value")
 
@@ -45,4 +47,4 @@ for problem in problems:
     print(f"FAIL: {problem}")
 if problems:
     sys.exit(1)
-print("ok: the files are complete, and the README names the template's version")
+print("ok: the files are complete, and the README names the template's tag")
